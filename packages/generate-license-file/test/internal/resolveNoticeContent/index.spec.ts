@@ -1,8 +1,8 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { glob } from "glob";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import { resolveNotices } from "../../../src/lib/internal/resolveNoticeContent";
 import { readFile } from "../../../src/lib/utils/file.utils";
+import { when } from "../../utils/when";
 
 vi.mock("glob", () => ({
   glob: vi.fn(),
@@ -17,8 +17,8 @@ describe("resolveNoticeContent", () => {
 
   const directory = "/some/directory";
 
-  beforeEach(vi.resetAllMocks);
-  afterAll(vi.restoreAllMocks);
+  beforeEach(() => vi.resetAllMocks());
+  afterAll(() => vi.restoreAllMocks());
 
   it("should return empty array if no license files are found", async () => {
     mockedGlob.mockResolvedValue([]);

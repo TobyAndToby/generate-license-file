@@ -1,10 +1,10 @@
+import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { exec } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
 import { describeEachLineEnding, describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
 import type { LineEnding } from "generate-license-file";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 const execAsync = promisify(exec);
 

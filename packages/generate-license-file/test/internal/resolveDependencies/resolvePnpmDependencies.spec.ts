@@ -1,6 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { join } from "node:path";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import { resolveDependenciesForNpmProject } from "../../../src/lib/internal/resolveDependencies/resolveNpmDependencies";
 import { resolveDependenciesForPnpmProject } from "../../../src/lib/internal/resolveDependencies/resolvePnpmDependencies";
 import { resolveLicenseContent } from "../../../src/lib/internal/resolveLicenseContent";
@@ -14,6 +13,7 @@ import {
   getPnpmVersion,
   type PnpmDependency,
 } from "../../../src/lib/utils/pnpmCli.utils";
+import { when } from "../../utils/when";
 
 vi.mock("../../../src/lib/utils/pnpmCli.utils", () => ({
   getPnpmVersion: vi.fn(),
@@ -161,7 +161,7 @@ describe("resolveDependenciesForPnpmProject", () => {
       expect(mockedResolveLicenseContent).toHaveBeenCalledTimes(1);
 
       const packageJsonActual = mockedResolveLicenseContent.mock.calls[0][1];
-      expect(packageJsonActual).toEqual({ name: dependency1.name, version: "1.0.0" });
+      expect(packageJsonActual).toEqual<object>({ name: dependency1.name, version: "1.0.0" });
     });
 
     it("should pass the replace option to resolveLicenseContent", async () => {

@@ -1,10 +1,10 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { join } from "node:path";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import { resolveDependencies } from "../../../src/lib/internal/resolveDependencies";
 import { resolveDependenciesForNpmProject } from "../../../src/lib/internal/resolveDependencies/resolveNpmDependencies";
 import { resolveDependenciesForPnpmProject } from "../../../src/lib/internal/resolveDependencies/resolvePnpmDependencies";
 import { doesFileExist } from "../../../src/lib/utils/file.utils";
+import { when } from "../../utils/when";
 
 vi.mock("../../../src/lib/utils/file.utils", () => ({
   doesFileExist: vi.fn(),

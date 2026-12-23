@@ -9,8 +9,5 @@
   },
   "dependencies": {
     "generate-license-file": "workspace:*"
-  },
-  "devDependencies": {
-    "vitest": "^4.1.2"
   }
 }

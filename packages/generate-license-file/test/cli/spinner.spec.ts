@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import type { Options } from "ora";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { mockDotsSpinner, mockOra } = vi.hoisted(() => ({
   mockDotsSpinner: {} as object,
@@ -28,7 +28,7 @@ describe("spinner", () => {
     expect(mockOra).toHaveBeenCalledTimes(1);
 
     const firstCallFirstArg = mockOra.mock.calls[0][0] as Options;
-    expect(firstCallFirstArg.spinner).toBe(mockDotsSpinner);
+    expect(firstCallFirstArg.spinner).toBe<unknown>(mockDotsSpinner);
   });
 
   it("should use the text 'Resolving licenses...'", async () => {

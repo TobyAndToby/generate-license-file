@@ -1,13 +1,13 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { join } from "node:path";
 import type { Edge, Node } from "@npmcli/arborist";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import { loadArboristTree } from "../../../src/lib/internal/resolveDependencies/loadArboristTree";
 import { resolveDependenciesForNpmProject } from "../../../src/lib/internal/resolveDependencies/resolveNpmDependencies";
 import { resolveLicenseContent } from "../../../src/lib/internal/resolveLicenseContent";
 import type { LicenseNoticeKey, ResolvedLicense } from "../../../src/lib/internal/resolveLicenses";
 import logger from "../../../src/lib/utils/console.utils";
 import { doesFileExist, readFile } from "../../../src/lib/utils/file.utils";
+import { when } from "../../utils/when";
 
 vi.mock("../../../src/lib/internal/resolveDependencies/loadArboristTree", () => ({
   loadArboristTree: vi.fn(),

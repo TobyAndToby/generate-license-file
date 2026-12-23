@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import enquirer from "enquirer";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Inputs } from "../../../src/lib/cli/args/inputs";
 import type { CombinedConfig } from "../../../src/lib/cli/commands/main";
 import { spinner } from "../../../src/lib/cli/spinner";

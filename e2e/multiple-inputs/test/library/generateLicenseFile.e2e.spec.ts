@@ -1,6 +1,6 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import fs from "node:fs/promises";
 import { generateLicenseFile } from "generate-license-file";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("node:fs/promises", async importOriginal => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();

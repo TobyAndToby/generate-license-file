@@ -1,8 +1,8 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { type GetLicenseFileTextOptions, getLicenseFileText } from "../src/lib/getLicenseFileText";
 import { type ResolvedLicense, resolveLicenses } from "../src/lib/internal/resolveLicenses";
 import { readFile } from "../src/lib/utils/file.utils";
+import { when } from "./utils/when";
 
 vi.mock("../src/lib/internal/resolveLicenses", () => ({
   resolveLicenses: vi.fn(),
@@ -20,7 +20,7 @@ describe("getLicenseFileText", () => {
     mockedResolveLicenses.mockResolvedValue([]);
   });
 
-  afterAll(vi.restoreAllMocks);
+  afterAll(() => vi.restoreAllMocks());
 
   describe("when one path is given", () => {
     it("should call resolveLicenses with the given path in an array", async () => {

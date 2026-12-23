@@ -1,5 +1,5 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
 import { join } from "node:path/posix";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { doesFolderExist } from "../../src/lib/utils/file.utils";
 import { resolveNodeModulesPath } from "../../src/lib/utils/path.utils";
 

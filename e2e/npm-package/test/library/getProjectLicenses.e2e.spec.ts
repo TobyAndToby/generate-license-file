@@ -1,6 +1,6 @@
+import { describe, expect, it } from "bun:test";
 import { describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
 import { getProjectLicenses, type ILicense } from "generate-license-file";
-import { describe, expect, it } from "vitest";
 
 const sortLicenses = (licenses: ILicense[]) =>
   licenses

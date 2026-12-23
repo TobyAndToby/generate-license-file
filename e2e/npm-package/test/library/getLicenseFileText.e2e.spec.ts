@@ -1,7 +1,7 @@
+import { beforeEach, describe, expect, it } from "bun:test";
 import { describeEachLineEnding, describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
 import type { LineEnding } from "generate-license-file";
 import { getLicenseFileText } from "generate-license-file";
-import { beforeEach, describe, expect, it } from "vitest";
 
 const allLineEndings: LineEnding[] = ["crlf", "lf"];
 

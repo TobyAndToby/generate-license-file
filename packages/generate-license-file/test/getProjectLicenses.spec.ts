@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { type GetProjectLicensesOptions, getProjectLicenses } from "../src/lib/getProjectLicenses";
 import { type ResolvedLicense, resolveLicenses } from "../src/lib/internal/resolveLicenses";
 
@@ -15,7 +15,7 @@ describe("getProjectLicenses", () => {
     mockedResolveLicenses.mockResolvedValue([]);
   });
 
-  afterAll(vi.restoreAllMocks);
+  afterAll(() => vi.restoreAllMocks());
 
   it("should call resolveLicenses", async () => {
     const _ = await getProjectLicenses("path");

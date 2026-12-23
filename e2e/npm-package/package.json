@@ -3,7 +3,7 @@
   "name": "@generate-license-file-e2e/npm-package",
   "version": "0.0.0",
   "scripts": {
-    "e2e": "vitest run",
+    "e2e": "bun test --parallel --timeout 60000",
     "lint": "biome check ."
   },
   "dependencies": {

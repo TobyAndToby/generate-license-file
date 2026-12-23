@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import enquirer from "enquirer";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Eol } from "../../../src/lib/cli/args/eol";
 import type { CombinedConfig } from "../../../src/lib/cli/commands/main";
 import { lineEndings } from "../../../src/lib/lineEndings";
@@ -128,7 +128,7 @@ describe("Eol", () => {
 
         const answer = await eol.resolve(args);
 
-        expect(answer).toBe(testCase.value);
+        expect(answer).toBe<string | undefined>(testCase.value);
       });
     });
   });

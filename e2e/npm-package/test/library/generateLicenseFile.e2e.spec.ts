@@ -1,7 +1,7 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import fs from "node:fs/promises";
 import { describeEachLineEnding, describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
 import { generateLicenseFile, type LineEnding } from "generate-license-file";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("node:fs/promises", async importOriginal => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();

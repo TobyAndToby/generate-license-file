@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { resolveDependencies } from "../../src/lib/internal/resolveDependencies";
 import { type LicenseNoticeKey, type ResolvedLicense, resolveLicenses } from "../../src/lib/internal/resolveLicenses";
 import logger from "../../src/lib/utils/console.utils";

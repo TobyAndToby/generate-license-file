@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { replacementFile } from "../../../src/lib/internal/resolveLicenseContent/replacementFile";
 import { doesFileExist, readFile } from "../../../src/lib/utils/file.utils";
 
