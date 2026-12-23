@@ -1,18 +1,14 @@
 import styled from "@emotion/styled";
-import { useAtom, useAtomValue } from "jotai";
-import { atomWithStorage } from "jotai/utils";
-import React, { FC } from "react";
+import React, { FC, useSyncExternalStore } from "react";
 import Toggle from "react-toggle";
 import "react-toggle/style.css";
 
-const typescriptAtom = atomWithStorage<boolean>("showTypeScript", true);
-
 export const useTypeScriptSnippets = () => {
-  return useAtomValue(typescriptAtom);
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };
 
 const TypeScriptToggle: FC = () => {
-  const [showTypeScript, setShowTypeScript] = useAtom(typescriptAtom);
+  const showTypeScript = useTypeScriptSnippets();
 
   return (
     <form>
@@ -32,6 +28,51 @@ const TypeScriptToggle: FC = () => {
   );
 };
 export default TypeScriptToggle;
+
+const storageKey = "showTypeScript";
+
+const listeners = new Set<() => void>();
+
+/** Holds the choice for this page only, when the browser refuses to store it. */
+let unsavedValue: boolean | undefined;
+
+const setShowTypeScript = (value: boolean) => {
+  try {
+    localStorage.setItem(storageKey, String(value));
+    unsavedValue = undefined;
+  } catch {
+    unsavedValue = value;
+  }
+
+  for (const listener of listeners) {
+    listener();
+  }
+};
+
+// The "storage" event only fires for changes made in other tabs, so this tab's listeners are also tracked here.
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+};
+
+const getSnapshot = () => {
+  if (unsavedValue !== undefined) {
+    return unsavedValue;
+  }
+
+  try {
+    return localStorage.getItem(storageKey) !== "false";
+  } catch {
+    return true;
+  }
+};
+
+const getServerSnapshot = () => true;
 
 const Label = styled.label`
   display: flex;
