@@ -1,5 +1,5 @@
+import { beforeEach, describe, expect, it, vi } from "bun:test";
 import { getLicenseFileText, type LineEnding } from "generate-license-file";
-import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type Compilation, type Compiler, sources } from "webpack";
 import { asyncProcessAssetTapFactory } from "../src/lib/asyncProcessAssetTapFactory";
 import { devImplementation } from "../src/lib/devImplementation";
@@ -103,7 +103,7 @@ describe("asyncProcessAssetTapFactory", () => {
       assetProcessingAsyncTap(undefined, () => undefined);
 
       const firstCallFirstArg = mockGetLicenseFileText.mock.calls[0][0];
-      expect(firstCallFirstArg).toBe(options.pathToPackageJson);
+      expect(firstCallFirstArg).toBe<unknown>(options.pathToPackageJson);
     });
 
     (["lf", "crlf"] as LineEnding[]).forEach(lineEnding => {

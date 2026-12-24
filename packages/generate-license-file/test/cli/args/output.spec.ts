@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import enquirer from "enquirer";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Output } from "../../../src/lib/cli/args/output";
 import type { CombinedConfig } from "../../../src/lib/cli/commands/main";
 import { doesFileExist } from "../../../src/lib/utils/file.utils";

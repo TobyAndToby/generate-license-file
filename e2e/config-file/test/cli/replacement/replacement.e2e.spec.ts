@@ -1,3 +1,4 @@
+import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import { exec } from "node:child_process";
 import fs from "node:fs/promises";
 import { createServer, type Server } from "node:http";
@@ -5,7 +6,6 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { output as outputFileName } from "./config.js";
 
 const execAsync = promisify(exec);

@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { Compilation, type Compiler } from "webpack";
 import { asyncProcessAssetTapFactory } from "../src/lib/asyncProcessAssetTapFactory";
 import { type CompilationTap, compilationTapFactory } from "../src/lib/compilationTapFactory";

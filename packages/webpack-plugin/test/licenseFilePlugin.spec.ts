@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import type { Compiler } from "webpack";
 import { compilationTapFactory } from "../src/lib/compilationTapFactory";
 import { defaultOptions } from "../src/lib/defaultOptions";
@@ -80,7 +80,7 @@ describe("LicenseFilePlugin", () => {
       licenseFilePlugin.apply(compiler);
 
       const firstCallFirstArg = mockCompilationTapFactory.mock.calls[0][0];
-      expect(firstCallFirstArg.outputFileName).toEqual(options.outputFileName);
+      expect(firstCallFirstArg.outputFileName).toEqual<unknown>(options.outputFileName);
     });
 
     it("should call the compilationTapFactory with the given outputFolder", () => {
@@ -93,7 +93,7 @@ describe("LicenseFilePlugin", () => {
       licenseFilePlugin.apply(compiler);
 
       const firstCallFirstArg = mockCompilationTapFactory.mock.calls[0][0];
-      expect(firstCallFirstArg.outputFolder).toEqual(options.outputFolder);
+      expect(firstCallFirstArg.outputFolder).toEqual<unknown>(options.outputFolder);
     });
 
     it("should call the compilationTapFactory with the given pathToPackageJson", () => {
@@ -106,7 +106,7 @@ describe("LicenseFilePlugin", () => {
       licenseFilePlugin.apply(compiler);
 
       const firstCallFirstArg = mockCompilationTapFactory.mock.calls[0][0];
-      expect(firstCallFirstArg.pathToPackageJson).toEqual(options.pathToPackageJson);
+      expect(firstCallFirstArg.pathToPackageJson).toEqual<unknown>(options.pathToPackageJson);
     });
 
     it("should call the compilationTapFactory with the given isDev", () => {
@@ -119,7 +119,7 @@ describe("LicenseFilePlugin", () => {
       licenseFilePlugin.apply(compiler);
 
       const firstCallFirstArg = mockCompilationTapFactory.mock.calls[0][0];
-      expect(firstCallFirstArg.isDev).toEqual(options.isDev);
+      expect(firstCallFirstArg.isDev).toEqual<unknown>(options.isDev);
     });
 
     it("should call the compilationTapFactory with the given lineEnding", () => {

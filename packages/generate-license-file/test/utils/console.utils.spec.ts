@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { spinner } from "../../src/lib/cli/spinner";
 import consoleUtils from "../../src/lib/utils/console.utils";
 

@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { generateLicenseFile } from "../src/lib/generateLicenseFile";
 import { getLicenseFileText } from "../src/lib/getLicenseFileText";
 import { lineEndings } from "../src/lib/lineEndings";

@@ -1,5 +1,5 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import os from "node:os";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { getLineEndingCharacters, isLineEnding } from "../src/lib/lineEndings";
 
 const mockSystemEOL = "EOL";
@@ -11,10 +11,10 @@ describe("lineEndings", () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    mockedOs.EOL = mockSystemEOL;
+    Object.assign(mockedOs, { EOL: mockSystemEOL });
   });
 
-  afterAll(vi.restoreAllMocks);
+  afterAll(() => vi.restoreAllMocks());
 
   describe("isLineEnding", () => {
     it("should return true for 'crlf'", () => {
@@ -66,7 +66,7 @@ describe("lineEndings", () => {
     it("should return the system EOL when given undefined", () => {
       const result = getLineEndingCharacters(undefined);
 
-      expect(result).toBe(mockSystemEOL);
+      expect(result).toBe<string>(mockSystemEOL);
     });
 
     it("should return '\\r\\n' when given 'crlf'", () => {

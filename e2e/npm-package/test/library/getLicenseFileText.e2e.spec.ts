@@ -1,7 +1,10 @@
-import { describeEachLineEnding, describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
+import { beforeEach, describe, expect, it } from "bun:test";
+import {
+  callLibraryInNode,
+  describeEachLineEnding,
+  describeRelativeAndAbsolutePaths,
+} from "@generate-license-file/e2e-helpers";
 import type { LineEnding } from "generate-license-file";
-import { getLicenseFileText } from "generate-license-file";
-import { beforeEach, describe, expect, it } from "vitest";
 
 const allLineEndings: LineEnding[] = ["crlf", "lf"];
 
@@ -15,7 +18,7 @@ describe("getLicenseFileText", () => {
       });
 
       it("should match snapshot", async () => {
-        const result = await getLicenseFileText(packageJsonPath, {
+        const result = await callLibraryInNode("getLicenseFileText", packageJsonPath, {
           lineEnding,
         });
 
@@ -25,7 +28,7 @@ describe("getLicenseFileText", () => {
       it("should contain the correct line ending value", async () => {
         const expectedLineEndingValue = lineEndingLiteral;
 
-        const result = await getLicenseFileText(packageJsonPath, {
+        const result = await callLibraryInNode("getLicenseFileText", packageJsonPath, {
           lineEnding,
         });
 
@@ -36,7 +39,7 @@ describe("getLicenseFileText", () => {
         it(`should not contain the incorrect line ending value (${otherLineEnding})`, async () => {
           const incorrectLineEndingValue = lineEndingLiteral;
 
-          const result = await getLicenseFileText(packageJsonPath, {
+          const result = await callLibraryInNode("getLicenseFileText", packageJsonPath, {
             lineEnding,
           });
 
@@ -47,7 +50,7 @@ describe("getLicenseFileText", () => {
   );
 
   it("should omit versions when omitVersions is true", async () => {
-    const result = await getLicenseFileText("./package.json", {
+    const result = await callLibraryInNode("getLicenseFileText", "./package.json", {
       omitVersions: true,
     });
 

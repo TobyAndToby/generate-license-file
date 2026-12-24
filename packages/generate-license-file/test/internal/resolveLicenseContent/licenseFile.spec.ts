@@ -1,10 +1,10 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { glob } from "glob";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import type { ResolutionInputs } from "../../../src/lib/internal/resolveLicenseContent";
 import { extensionDenyList, licenseFile } from "../../../src/lib/internal/resolveLicenseContent/licenseFile";
 import { readFile } from "../../../src/lib/utils/file.utils";
 import { PackageJson } from "../../../src/lib/utils/packageJson.utils";
+import { when } from "../../utils/when";
 
 vi.mock("glob", () => ({
   glob: vi.fn(),

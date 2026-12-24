@@ -1,7 +1,7 @@
+import { describe, expect, it } from "bun:test";
 import { exec } from "node:child_process";
 import fs from "node:fs/promises";
 import { promisify } from "node:util";
-import { describe, expect, it } from "vitest";
 import { output as outputFileName } from "./config.js";
 
 const execAsync = promisify(exec);

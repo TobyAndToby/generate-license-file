@@ -1,6 +1,6 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import type { Stats } from "node:fs";
 import * as fs from "node:fs/promises";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { doesFileExist, doesFolderExist, readFile, writeFileAsync } from "../../src/lib/utils/file.utils";
 
 const { fsMock } = vi.hoisted(() => {
@@ -161,7 +161,7 @@ describe("File Utils", () => {
 
   describe("readFile", () => {
     it("should return fs.readFile", () => {
-      expect(readFile).toBe(mockedFs.readFile);
+      expect(readFile).toBe<unknown>(mockedFs.readFile);
     });
   });
 });

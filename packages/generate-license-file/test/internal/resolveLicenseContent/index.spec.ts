@@ -1,5 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { resolveLicenseContent } from "../../../src/lib/internal/resolveLicenseContent";
 import { licenseFile } from "../../../src/lib/internal/resolveLicenseContent/licenseFile";
 import { packageJsonLicense } from "../../../src/lib/internal/resolveLicenseContent/packageJsonLicense";
@@ -7,6 +6,7 @@ import { replacementFile } from "../../../src/lib/internal/resolveLicenseContent
 import { replacementHttp } from "../../../src/lib/internal/resolveLicenseContent/replacementHttp";
 import { spdxExpression } from "../../../src/lib/internal/resolveLicenseContent/spdxExpression";
 import { PackageJson } from "../../../src/lib/utils/packageJson.utils";
+import { when } from "../../utils/when";
 
 vi.mock("../../../src/lib/internal/resolveLicenseContent/packageJsonLicense");
 vi.mock("../../../src/lib/internal/resolveLicenseContent/licenseFile");
@@ -23,8 +23,8 @@ describe("resolveLicenseContent", () => {
   const mockedReplacementHttp = vi.mocked(replacementHttp);
   const mockedReplacementFile = vi.mocked(replacementFile);
 
-  beforeEach(vi.resetAllMocks);
-  afterAll(vi.restoreAllMocks);
+  beforeEach(() => vi.resetAllMocks());
+  afterAll(() => vi.restoreAllMocks());
 
   describe("when a 'name' replacement is given for a package", () => {
     it("should call all of the replacement resolvers in order if they all return null", async () => {

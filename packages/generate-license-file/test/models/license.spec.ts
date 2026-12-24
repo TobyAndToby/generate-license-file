@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { getLineEndingCharacters, lineEndings } from "../../src/lib/lineEndings";
 import { License } from "../../src/lib/models/license";
 

@@ -1,11 +1,11 @@
+import { afterAll, beforeEach, describe, expect, it, vi } from "bun:test";
 import { join } from "node:path";
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { when } from "vitest-when";
 import type { ResolutionInputs } from "../../../src/lib/internal/resolveLicenseContent";
 import { packageJsonLicense } from "../../../src/lib/internal/resolveLicenseContent/packageJsonLicense";
 import logger from "../../../src/lib/utils/console.utils";
 import { doesFileExist, readFile } from "../../../src/lib/utils/file.utils";
 import { PackageJson } from "../../../src/lib/utils/packageJson.utils";
+import { when } from "../../utils/when";
 
 vi.mock("../../../src/lib/utils/file.utils");
 vi.mock("../../../src/lib/utils/console.utils");
@@ -15,8 +15,8 @@ describe("packageJsonLicense", () => {
   const mockedReadFile = vi.mocked(readFile);
   const mockedWarn = vi.mocked(logger.warn);
 
-  beforeEach(vi.resetAllMocks);
-  afterAll(vi.restoreAllMocks);
+  beforeEach(() => vi.resetAllMocks());
+  afterAll(() => vi.restoreAllMocks());
 
   it("should return null if the package.json does not have a license or a licenses field", async () => {
     const inputs: ResolutionInputs = {

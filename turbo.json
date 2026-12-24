@@ -7,7 +7,7 @@
       "outputs": ["dist/**"]
     },
     "test": {
-      "inputs": ["src/**", "test/**", "tsconfig*.json", "vitest.config.ts"],
+      "inputs": ["src/**", "test/**", "tsconfig*.json", "bunfig.toml"],
       "cache": true
     },
     "dev": {

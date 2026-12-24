@@ -29,14 +29,14 @@ All commands are run from the repo root using Turbo:
 ```bash
 bun run build          # Build all packages (tsdown → dist/)
 bun run lint           # Biome check across all packages
-bun run test           # Unit tests (Vitest) across all packages
+bun run test           # Unit tests (bun test) across all packages
 bun run test:e2e       # End-to-end tests
 bun run dev            # Dev mode (website + watch builds)
 ```
 
 **Running a single test file:**
 ```bash
-cd packages/generate-license-file && bunx vitest run test/path/to/file.spec.ts
+cd packages/generate-license-file && bun test test/path/to/file.spec.ts
 ```
 
 ## Architecture: Main Package (`generate-license-file`)
@@ -77,7 +77,8 @@ Config file support via cosmiconfig (looks for `.glf`, `.generatelicensefile`, o
 
 - **Biome**: `lineWidth: 120`, double quotes, trailing commas, LF line endings, organized imports
 - **TypeScript**: strict mode, built with tsdown (dual CJS/ESM output)
-- Tests use **Vitest** with `vitest-when` for mock setup; test files live in `test/` alongside `src/`
+- Tests use **`bun test`**, with the `when` helper in `packages/generate-license-file/test/utils/when.ts` for argument-specific mock setup; test files live in `test/` alongside `src/`
+- E2E tests also run under `bun test`, which would run the library from source on Bun. To test the built package on Node, CLI tests spawn `node` and library tests use `callLibraryInNode` from `packages/e2e-helpers`
 - Package manager: **Bun** (`bun.lock`)
 
 ## Adding a New Package Manager
