@@ -78,7 +78,7 @@ Config file support via cosmiconfig (looks for `.glf`, `.generatelicensefile`, o
 - **Biome**: `lineWidth: 120`, double quotes, trailing commas, LF line endings, organized imports
 - **TypeScript**: strict mode, built with tsdown (dual CJS/ESM output)
 - Tests use **`bun test`**, with the `when` helper in `packages/generate-license-file/test/utils/when.ts` for argument-specific mock setup; test files live in `test/` alongside `src/`
-- E2E tests also run under `bun test`, so library calls made directly from them run on Bun; the CLI tests spawn `node`
+- E2E tests also run under `bun test`, which would run the library from source on Bun. To test the built package on Node, CLI tests spawn `node` and library tests use `callLibraryInNode` from `packages/e2e-helpers`
 - Package manager: **Bun** (`bun.lock`)
 
 ## Adding a New Package Manager

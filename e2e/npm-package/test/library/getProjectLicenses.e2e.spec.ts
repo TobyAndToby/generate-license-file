@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
-import { getProjectLicenses, type ILicense } from "generate-license-file";
+import { callLibraryInNode, describeRelativeAndAbsolutePaths } from "@generate-license-file/e2e-helpers";
+import type { ILicense } from "generate-license-file";
 
 const sortLicenses = (licenses: ILicense[]) =>
   licenses
@@ -10,14 +10,14 @@ const sortLicenses = (licenses: ILicense[]) =>
 describe("getProjectLicenses", () => {
   describeRelativeAndAbsolutePaths("./package.json", packageJsonPath => {
     it("should match snapshot", async () => {
-      const result = await getProjectLicenses(packageJsonPath);
+      const result = await callLibraryInNode("getProjectLicenses", packageJsonPath);
 
       expect(sortLicenses(result)).toMatchSnapshot();
     });
   });
 
   it("should not include versions when omitVersions is true", async () => {
-    const result = await getProjectLicenses("./package.json", {
+    const result = await callLibraryInNode("getProjectLicenses", "./package.json", {
       omitVersions: true,
     });
 
